@@ -139,22 +139,49 @@ için Microsoft hesabınızın Minecraft: Java Edition sahibi olması gerekir.
 
 ## Paketleme
 
-```bash
-npm run dist:linux   # AppImage + deb
-npm run dist:win     # NSIS kurulum dosyası
-npm run dist         # geçerli platformun varsayılan hedefleri
-```
+| Hedef | Komut | Çıktı |
+| --- | --- | --- |
+| Linux | `npm run dist:linux` | `dist/*.AppImage`, `dist/*.deb` |
+| Windows | `npm run dist:win` | `dist/Cametist-Setup-*.exe` (NSIS kurulum dosyası) |
+| macOS | `npm run dist:mac` | `dist/*.dmg` (yalnızca macOS üzerinde) |
+| Geçerli platform | `npm run dist` | platformun varsayılan hedefleri |
 
 `electron-builder`, C çekirdeğini `extraResources` ile pakete dahil eder. Çıktılar `dist/` altındadır.
 `.deb` üretimi için fpm'in ihtiyaç duyduğu `ar` (binutils) ve `libcrypt.so.1` (libxcrypt) sistemde
-bulunmalıdır; çoğu dağıtımda hazırdır.
+bulunmalıdır; çoğu dağıtımda hazırdır. Windows hedefini Linux/macOS'tan derlemek için Wine gerekir;
+GitHub Actions iş akışı bunu `windows-latest` üzerinde yapar.
+
+### GitHub Actions
+
+`.github/workflows/build-installers.yml` üç platformu da derler:
+
+- **AppImage** → `ubuntu-latest`
+- **EXE (NSIS)** → `windows-latest` (C çekirdeği Zig ile derlenir)
+- **DMG** → `macos-26` (arm64) ve `macos-26-intel` (x64)
+
+İş akışını **Actions → Build installers → Run workflow** ile el ile başlatabilirsiniz; bu modda
+derlemeler Actions artifact olarak yüklenir (depolama kotası doluysa uyarı verilir ve işaretlenir).
+`v*` ile başlayan bir etiket ittiğinizde (ör. `v1.0.0`) derlemeler doğrudan GitHub sürümünün
+(`Release`) dosyaları olarak eklenir.
+
+### Uygulama simgesi ve menüye ekleme
+
+Tüm platform simgeleri `build/icon-source.jpg` dosyasından üretilmiştir:
+`build/icon.png` (1024 px), `build/icon.ico`, `build/icon.icns` ve `build/icons/` (hicolor boyutları).
+
+- **AppImage:** ilk çalıştırmada `~/.local/share/applications/cametist.desktop` ve
+  `~/.local/share/icons/hicolor/*/apps/cametist.png` oluşturulur. Böylece uygulama dosyaların
+  içine girmeden uygulama çekmecesinde simgesiyle görünür. AppImage'i başka bir yere taşırsanız
+  yeni konumdan bir kez çalıştırmanız yeterlidir. Bunu kapatmak için
+  `CAMETIST_SKIP_DESKTOP_INTEGRATION=1` ortam değişkenini kullanın.
+- **Windows:** NSIS kurulumu Başlat menüsünde **Cametist** kısayolu ve masaüstü kısayolu oluşturur.
+- **macOS:** DMG'yi açıp Cametist.app'i `Applications` klasörüne sürükleyin; Launchpad'de
+  simgesiyle görünür.
 
 > **Yayınlamadan önce:** `package.json` içindeki `homepage`, `author.email` ve
 > `build.linux.maintainer` alanlarını kendi proje bilgilerinizle güncelleyin. `.deb` paketlemesi bu
-> alanlar olmadan hata verir.
-
-Windows için `build/icon.ico`, macOS için `build/icon.icns` gerekir; Linux ikonu hazırdır
-(`build/icon.png`).
+> alanlar olmadan hata verir. Derlemeler imzasızdır; macOS Gatekeeper ve Windows SmartScreen
+> uyarı gösterebilir. Resmî dağıtım için kod imzalama sertifikası ekleyin.
 
 Paketlemeden önce hedef platform için doğru C ikilisini üretin. Örneğin Windows paketi için
 `cametist-core.exe` derlenmiş olmalıdır (Zig ile çapraz derleme desteklenir).
@@ -210,6 +237,12 @@ cametist-core unzip-list <zip>
 Cametist, Mojang Studios veya Microsoft ile bağlantılı değildir. Hiçbir Mojang/Microsoft dosyasını
 yeniden dağıtmaz; tüm oyun dosyaları resmî sunuculardan indirilir. Premium sunucularda oynamak için
 geçerli bir Minecraft: Java Edition lisansı gerekir. “Minecraft” ilgili sahiplerinin tescilli markasıdır.
+
+## Yapımcılar
+
+Cametist, eski **Ametist Launcher**'ın daha işlevsel ve daha kapsamlı devamıdır.
+Yapımcılar: **[Unfayd](https://github.com/Unfayd)** ve **[ayzlol](https://github.com/ayzlol)** —
+bkz. [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Lisans
 

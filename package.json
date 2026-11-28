@@ -4,9 +4,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "Cametist — Electron ve C ile geliştirilmiş Minecraft launcher",
-  "homepage": "https://github.com/thepan/Cametist",
+  "homepage": "https://github.com/Unfayd/Cametist",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Unfayd/Cametist.git"
+  },
   "author": {
-    "name": "Cametist",
+    "name": "Unfayd & ayzlol",
     "email": "dev@cametist.local"
   },
   "license": "MIT",
@@ -32,6 +36,7 @@
   "build": {
     "appId": "dev.cametist.launcher",
     "productName": "Cametist",
+    "copyright": "Copyright © 2026 Cametist",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -47,6 +52,17 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "build/icons",
+        "to": "icons",
+        "filter": [
+          "**/*"
+        ]
       }
     ],
     "linux": {
@@ -55,17 +71,42 @@
         "deb"
       ],
       "category": "Game",
-      "icon": "build/icon.png",
+      "icon": "build/icons",
+      "executableName": "cametist",
       "maintainer": "Cametist <dev@cametist.local>",
+      "vendor": "Cametist",
       "synopsis": "Minecraft: Java Edition başlatıcısı",
       "description": "Cametist, Electron arayüzlü ve C çekirdekli bir Minecraft: Java Edition başlatıcısıdır. Sürüm indirme, dosya doğrulama, Java yönetimi ve hesap yönetimi sunar.",
-      "syncDesktopName": true
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "Cametist",
+          "GenericName": "Minecraft Launcher",
+          "Comment": "Minecraft: Java Edition başlatıcısı",
+          "Categories": "Game;",
+          "Keywords": "minecraft;launcher;cametist;",
+          "StartupWMClass": "Cametist",
+          "Terminal": false,
+          "Type": "Application"
+        }
+      }
     },
     "win": {
       "target": [
         "nsis"
       ],
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cametist",
+      "uninstallDisplayName": "Cametist ${version}",
+      "deleteAppDataOnUninstall": false
     },
     "mac": {
       "target": [
@@ -79,6 +120,11 @@
     "dmg": {
       "title": "Cametist ${version}",
       "icon": "build/icon.icns",
+      "iconSize": 100,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
       "contents": [
         {
           "x": 140,

@@ -7,6 +7,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme, clipboard } = r
 const P = require('./paths');
 const { Store } = require('./store');
 const native = require('./native');
+const desktopIntegration = require('./desktop-integration');
 const { Progress } = require('./mc/progress');
 const { getVersionManifest, getVersionJson, buildInstallPlan, MIRRORS } = require('./mc/manifest');
 const { installVersion, isInstalled, installedInfo, removeVersion, listInstalled } = require('./mc/install');
@@ -19,6 +20,23 @@ const auth = require('./auth');
 
 app.setName('Cametist');
 if (process.platform === 'win32') app.setAppUserModelId('dev.cametist.launcher');
+if (process.platform === 'linux') {
+  // Pencere yöneticisinin görev çubuğu simgesini .desktop girdisiyle eşlemesi için.
+  app.commandLine.appendSwitch('class', 'Cametist');
+  app.setDesktopName('cametist.desktop');
+}
+
+function appIconPath() {
+  const candidates = [];
+  if (process.resourcesPath) candidates.push(path.join(process.resourcesPath, 'icon.png'));
+  candidates.push(path.join(__dirname, '..', '..', 'build', 'icon.png'));
+  for (const candidate of candidates) {
+    try {
+      if (fs.statSync(candidate).isFile()) return candidate;
+    } catch {}
+  }
+  return undefined;
+}
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();
@@ -128,6 +146,7 @@ function createWindow() {
     frame: false,
     backgroundColor: '#121110',
     title: 'Cametist',
+    icon: appIconPath(),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload', 'preload.js'),
@@ -617,6 +636,16 @@ app.whenReady().then(() => {
   store = new Store();
   initLogging();
   log('info', `Cametist ${app.getVersion()} başlatıldı`);
+
+  const integration = desktopIntegration.installAppImageDesktopEntry({
+    version: app.getVersion(),
+  });
+  if (integration.installed) {
+    log(
+      'info',
+      `Uygulama menüsü girdisi hazır: ${integration.desktopPath} (${integration.iconCount} simge)`
+    );
+  }
   if (!native.available()) {
     log(
       'warn',

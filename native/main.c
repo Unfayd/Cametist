@@ -24,8 +24,12 @@
 
 #ifdef _WIN32
 #include <direct.h>
+#include <fcntl.h>
 #include <io.h>
 #include <windows.h>
+#ifndef _O_BINARY
+#define _O_BINARY 0x8000
+#endif
 #else
 #include <sys/utsname.h>
 #include <unistd.h>

@@ -1,7 +1,8 @@
-# Contributors
+# Yapımcılar / Contributors
 
-## Core Team
-- **[Unfayd](https://github.com/Unfayd)** — Project creator & maintainer
+## Core Team — Cametist yapımcıları
+- **[Unfayd](https://github.com/Unfayd)** — Proje sahibi, tasarım ve geliştirme
+- **[ayzlol](https://github.com/ayzlol)** — Geliştirme, paketleme ve dağıtım
 
-## Contributors
-- **[ayzlol](https://github.com/ayzlol)** — Contributor
+> Eski **Ametist Launcher**'ın devamı olan Cametist, bu iki yapımcının ortak çalışmasıdır.
+
