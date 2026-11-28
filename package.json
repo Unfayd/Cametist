@@ -76,7 +76,7 @@
       "maintainer": "Cametist <dev@cametist.local>",
       "vendor": "Cametist",
       "synopsis": "Minecraft: Java Edition başlatıcısı",
-      "description": "Cametist, Electron arayüzlü ve C çekirdekli bir Minecraft: Java Edition başlatıcısıdır. Sürüm indirme, dosya doğrulama, Java yönetimi ve hesap yönetimi sunar.",
+      "description": "Cametist is an open-source Minecraft: Java Edition launcher with an Electron interface and a native C core. Version downloads, file verification, Java management and account management in one app.",
       "syncDesktopName": true,
       "desktop": {
         "entry": {
