@@ -1,10 +1,7 @@
 # Contributors
 
 ## Core Team
-- **Unfayd** — Project creator & maintainer
+- **[Unfayd](https://github.com/Unfayd)** — Project creator & maintainer
 
 ## Contributors
-- **ayzlol** — Contributor
-
----
-
+- **[ayzlol](https://github.com/ayzlol)** — Contributor
