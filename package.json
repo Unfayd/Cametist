@@ -3,7 +3,7 @@
   "productName": "Cametist",
   "version": "1.0.0",
   "private": true,
-  "description": "Cametist — Electron ve C ile geliştirilmiş Minecraft launcher",
+  "description": "Cametist — An open-source Minecraft launcher built with Electron and a native C core",
   "homepage": "https://github.com/Unfayd/Cametist",
   "repository": {
     "type": "git",
