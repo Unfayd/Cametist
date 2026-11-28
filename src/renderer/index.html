@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://mc-heads.net https://crafatar.com https://cdn.modrinth.com https://*.modrinth.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self' data:;"
+    />
+    <title>Cametist</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="tb-brand">
+          <svg class="tb-gem" viewBox="0 0 24 24" aria-hidden="true" >
+            <path d="M12 2 22 7 12 12 2 7Z" fill="currentColor" />
+            <path d="M2 7 12 12 12 22 2 17Z" fill="currentColor" opacity=".55" />
+            <path d="M22 7 12 12 12 22 22 17Z" fill="currentColor" opacity=".35" />
+          </svg>
+          <span class="tb-name">Cametist</span>
+        </div>
+        <div class="tb-drag"></div>
+        <div class="tb-actions">
+          <button class="tb-btn" id="consoleToggle" data-i18n-title="Konsol" title="Konsol (Ctrl+L)" aria-label="Konsol">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9l3 3-3 3M12 15h5" /></svg>
+          </button>
+          <button class="tb-btn" data-win="minimize" data-i18n-title="Küçült" title="Küçült" aria-label="Küçült">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button class="tb-btn" data-win="maximize" data-i18n-title="Büyüt" title="Büyüt" aria-label="Büyüt">
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" /></svg>
+          </button>
+          <button class="tb-btn danger" data-win="close" data-i18n-title="Kapat" title="Kapat" aria-label="Kapat">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-gem">
+              <svg viewBox="0 0 24 24" aria-hidden="true" >
+                <path d="M12 2 22 7 12 12 2 7Z" fill="currentColor" />
+                <path d="M2 7 12 12 12 22 2 17Z" fill="currentColor" opacity=".55" />
+                <path d="M22 7 12 12 12 22 22 17Z" fill="currentColor" opacity=".35" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>Cametist</strong>
+              <span>Minecraft Launcher</span>
+            </div>
+          </div>
+
+          <nav class="nav" id="nav">
+            <button class="nav-item active" data-view="home">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+              <span data-i18n="Oyna">Oyna</span>
+            </button>
+            <button class="nav-item" data-view="library">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5h4v13H4zM10 5.5h4v13h-4zM17.2 5.2l3.6 12.7-3.9 1.1-3.6-12.7z" /></svg>
+              <span data-i18n="Kütüphane">Kütüphane</span>
+            </button>
+            <button class="nav-item" data-view="mods">
+              <svg viewBox="0 0 24 24"><path d="M10 4h4v3.2a4.6 4.6 0 0 1 2.8 2.8H20v4h-3.2A4.6 4.6 0 0 1 14 16.8V20h-4v-3.2A4.6 4.6 0 0 1 7.2 14H4v-4h3.2A4.6 4.6 0 0 1 10 7.2z" /></svg>
+              <span data-i18n="Modlar">Modlar</span>
+            </button>
+            <button class="nav-item" data-view="versions">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" /></svg>
+              <span data-i18n="Sürümler">Sürümler</span>
+            </button>
+            <button class="nav-item" data-view="accounts">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" /><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" /></svg>
+              <span data-i18n="Hesaplar">Hesaplar</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1" /></svg>
+              <span data-i18n="Ayarlar">Ayarlar</span>
+            </button>
+            <button class="nav-item" data-view="about">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></svg>
+              <span data-i18n="Hakkında">Hakkında</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-spacer"></div>
+
+          <button class="account-chip" id="accountChip">
+            <span class="avatar" id="chipAvatar">S</span>
+            <span class="chip-text">
+              <strong id="chipName" data-i18n="Hesap yok">Hesap yok</strong>
+              <span id="chipType" data-i18n="Hesap ekle">Hesap ekle</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+
+          <div class="side-foot">
+            <span class="dot" id="nativeDot"></span>
+            <span id="nativeLabel">C çekirdeği denetleniyor…</span>
+            <span class="side-version" id="sideVersion">v1.0.0</span>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="views" id="views">
+            <!-- ================= ANA SAYFA ================= -->
+            <section class="view active" id="view-home">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 id="homeGreeting">Genel bakış</h2>
+                    <p class="sub" data-i18n="Sürümünü seç, doğrula ve tek tıkla başlat.">Sürümünü seç, doğrula ve tek tıkla başlat.</p>
+                  </div>
+                  <div class="head-actions">
+                    <button class="btn ghost small" id="refreshBtn">
+                      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>
+                      <span data-i18n="Yenile">Yenile</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="hero" id="hero">
+                  <div class="hero-left">
+                    <div class="hero-top">
+                      <span class="pill" id="heroType">Release</span>
+                      <span class="muted" id="heroDate">—</span>
+                      <span class="pill outline" id="heroInstalled">Kurulu</span>
+                    </div>
+                    <h3 id="heroVersion">—</h3>
+                    <p class="hero-meta" id="heroMeta">Sürüm listesi yükleniyor…</p>
+                    <div class="hero-actions">
+                      <button class="btn play" id="playBtn">
+                        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+                        <span id="playLabel">Oyna</span>
+                      </button>
+                      <button class="btn ghost" id="chooseVersionBtn" data-i18n="Sürüm değiştir">Sürüm değiştir</button>
+                      <button class="btn ghost icon-only" id="repairBtn" data-i18n-title="Sürümü doğrula ve onar" title="Sürümü doğrula ve onar">
+                        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>
+                      </button>
+                    </div>
+
+                    <div class="progress-wrap" id="progressWrap" hidden>
+                      <div class="progress-head">
+                        <span id="progressPhase">Hazırlanıyor…</span>
+                        <span id="progressPct">%0</span>
+                      </div>
+                      <div class="bar"><i id="progressBar"></i></div>
+                      <div class="progress-foot">
+                        <span id="progressBytes">0 B / 0 B</span>
+                        <span id="progressSpeed"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hero-art" aria-hidden="true">
+                    <svg class="hero-block" viewBox="0 0 200 200" >
+                      <path d="M24 58 100 96 100 174 24 136Z" fill="#6b4a32" />
+                      <path d="M176 58 100 96 100 174 176 136Z" fill="#553a28" />
+                      <path d="M24 58 100 96 100 108 24 70Z" fill="#6f9a49" />
+                      <path d="M176 58 100 96 100 108 176 70Z" fill="#5f8540" />
+                      <path d="M100 20 176 58 100 96 24 58Z" fill="#7fa653" />
+                      <path d="M76 44 96 54 76 64 56 54Z" fill="#8db45e" />
+                      <path d="M116 62 136 72 116 82 96 72Z" fill="#749c4c" />
+                      <path d="M128 42 142 49 128 56 114 49Z" fill="#87ae58" />
+                      <path d="M48 92 62 99 62 109 48 102Z" fill="#7a563b" />
+                      <path d="M72 122 86 129 86 139 72 132Z" fill="#5f412b" />
+                      <path d="M42 124 54 130 54 140 42 134Z" fill="#7a563b" />
+                      <path d="M132 106 146 113 146 123 132 116Z" fill="#63432e" />
+                      <path d="M112 136 126 143 126 153 112 146Z" fill="#4a3222" />
+                      <path d="M148 128 160 134 160 144 148 138Z" fill="#63432e" />
+                      <path d="M40 70 48 74 48 82 40 78Z" fill="#6f9a49" />
+                      <path d="M64 82 72 86 72 94 64 90Z" fill="#6f9a49" />
+                      <path d="M88 94 96 98 96 106 88 102Z" fill="#6f9a49" />
+                      <path d="M136 78 144 82 144 90 136 86Z" fill="#5f8540" />
+                      <path d="M112 90 120 94 120 102 112 98Z" fill="#5f8540" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="stat-grid">
+                  <div class="stat card">
+                    <span class="stat-label" data-i18n="Hesap">Hesap</span>
+                    <strong id="statAccount">—</strong>
+                    <span class="stat-hint" id="statAccountType" data-i18n="Hesap ekleyin">Hesap ekleyin</span>
+                  </div>
+                  <div class="stat card">
+                    <span class="stat-label">Java</span>
+                    <strong id="statJava" data-i18n="Otomatik">Otomatik</strong>
+                    <span class="stat-hint" id="statJavaHint" data-i18n="Gerekirse indirilir">Gerekirse indirilir</span>
+                  </div>
+                  <div class="stat card">
+                    <span class="stat-label" data-i18n="Bellek">Bellek</span>
+                    <strong id="statMemory">—</strong>
+                    <span class="stat-hint" data-i18n="Oyun için ayrılan RAM">Oyun için ayrılan RAM</span>
+                  </div>
+                  <div class="stat card">
+                    <span class="stat-label" data-i18n="Oyun klasörü">Oyun klasörü</span>
+                    <strong class="truncate" id="statDir">—</strong>
+                    <span class="stat-hint link" id="openGameDir" data-i18n="Klasörü aç">Klasörü aç</span>
+                  </div>
+                </div>
+
+                <div class="section-head">
+                  <div>
+                    <h3 data-i18n="Hızlı erişim">Hızlı erişim</h3>
+                    <p class="sub" data-i18n="Kurulu sürümler ve son çıkanlar">Kurulu sürümler ve son çıkanlar</p>
+                  </div>
+                  <button class="link-btn" data-view="versions" data-i18n="Tüm sürümler">Tüm sürümler</button>
+                </div>
+                <div class="quick-grid" id="quickVersions"></div>
+              </div>
+            </section>
+
+            <!-- ================= KÜTÜPHANE ================= -->
+            <section class="view" id="view-library">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Kütüphaneler">Kütüphaneler</h2>
+                    <p class="sub" data-i18n="Kendi modların, ayarların ve kayıtlarınla ayrı oyun profilleri.">Kendi modların, ayarların ve kayıtlarınla ayrı oyun profilleri.</p>
+                  </div>
+                  <div class="head-actions">
+                    <button class="btn primary" id="newInstanceBtn">
+                      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                      <span data-i18n="Yeni kütüphane">Yeni kütüphane</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="instance-grid" id="instanceGrid"></div>
+              </div>
+            </section>
+
+            <!-- ================= MODLAR ================= -->
+            <section class="view" id="view-mods">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Modlar">Modlar</h2>
+                    <p class="sub" data-i18n="Modrinth üzerinden mod arayın ve seçili kütüphaneye kurun.">Modrinth üzerinden mod arayın ve seçili kütüphaneye kurun.</p>
+                  </div>
+                  <div class="head-actions">
+                    <label class="compact-select">
+                      <span data-i18n="Kütüphane seç">Kütüphane seç</span>
+                      <select id="modsInstanceSelect"></select>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="card pad mods-banner" id="modsNoInstance" hidden>
+                  <p data-i18n="Önce bir kütüphane seçin.">Önce bir kütüphane seçin.</p>
+                  <button class="btn primary small" data-view="library" data-i18n="Yeni kütüphane">Yeni kütüphane</button>
+                </div>
+
+                <div class="card pad mods-banner warn" id="modsVanilla" hidden>
+                  <p data-i18n="Bu kütüphane Vanilla. Mod kurmak için Fabric/Quilt/Forge/NeoForge kütüphanesi gerekir.">Bu kütüphane Vanilla. Mod kurmak için Fabric/Quilt/Forge/NeoForge kütüphanesi gerekir.</p>
+                  <button class="btn primary small" id="modsCreateFabric" data-i18n="Fabric kütüphanesi oluştur">Fabric kütüphanesi oluştur</button>
+                </div>
+
+                <div class="mods-layout">
+                  <div class="mods-browser">
+                    <div class="search mod-search">
+                      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>
+                      <input id="modSearchInput" type="search" data-i18n-placeholder="Mod ara…" placeholder="Mod ara…" autocomplete="off" />
+                      <button class="btn primary small" id="modSearchBtn" data-i18n="Ara">Ara</button>
+                    </div>
+                    <div class="mod-results" id="modResults"></div>
+                  </div>
+                  <aside class="mods-installed card pad">
+                    <div class="section-head tight">
+                      <h3 data-i18n="Kurulu modlar">Kurulu modlar</h3>
+                      <span class="pill outline" id="installedModCount">0</span>
+                    </div>
+                    <div class="installed-list" id="installedMods"></div>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================= SÜRÜMLER ================= -->
+            <section class="view" id="view-versions">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Sürümler">Sürümler</h2>
+                    <p class="sub" data-i18n="Resmî Mojang sürümlerini indir, doğrula ve başlat.">Resmî Mojang sürümlerini indir, doğrula ve başlat.</p>
+                  </div>
+                  <div class="head-actions">
+                    <div class="search">
+                      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>
+                      <input id="versionSearch" type="search" data-i18n-placeholder="Sürüm ara…" placeholder="Sürüm ara…" autocomplete="off" />
+                    </div>
+                    <button class="btn ghost small" id="refreshVersionsBtn">
+                      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>
+                      <span data-i18n="Yenile">Yenile</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="filter-row" id="versionFilters">
+                  <button class="chip active" data-filter="all" data-i18n="Tümü">Tümü</button>
+                  <button class="chip" data-filter="release" data-i18n="Release">Release</button>
+                  <button class="chip" data-filter="snapshot" data-i18n="Snapshot">Snapshot</button>
+                  <button class="chip" data-filter="old" data-i18n="Eski">Eski</button>
+                  <button class="chip" data-filter="installed" data-i18n="Kurulu">Kurulu</button>
+                </div>
+
+                <div class="version-list" id="versionList">
+                  <div class="empty" data-i18n="Yükleniyor…">Yükleniyor…</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================= HESAPLAR ================= -->
+            <section class="view" id="view-accounts">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Hesaplar">Hesaplar</h2>
+                    <p class="sub" data-i18n="Premium giriş veya çevrimdışı profil ile oyna.">Premium giriş veya çevrimdışı profil ile oyna.</p>
+                  </div>
+                </div>
+
+                <div class="account-grid" id="accountGrid"></div>
+
+                <div class="split-grid">
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 3v10M8 9l4 4 4-4M5 17v2h14v-2" /></svg>
+                      </span>
+                      <div>
+                        <h3 data-i18n="Çevrimdışı hesap">Çevrimdışı hesap</h3>
+                        <p class="sub" data-i18n="Sunucusuz / crackli oyunlar için profil.">Sunucusuz / crackli oyunlar için profil.</p>
+                      </div>
+                    </div>
+                    <div class="field-row">
+                      <label class="field">
+                        <span data-i18n="Kullanıcı adı">Kullanıcı adı</span>
+                        <input id="offlineName" type="text" maxlength="16" placeholder="Steve" autocomplete="off" />
+                      </label>
+                      <button class="btn primary" id="addOfflineBtn" data-i18n="Ekle">Ekle</button>
+                    </div>
+                    <p class="hint" data-i18n="3-16 karakter; harf, rakam ve alt çizgi.">3-16 karakter; harf, rakam ve alt çizgi.</p>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge green">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 5v4M16 5v4" /></svg>
+                      </span>
+                      <div>
+                        <h3 data-i18n="Microsoft hesabı">Microsoft hesabı</h3>
+                        <p class="sub" data-i18n="Minecraft: Java Edition sahipleri için.">Minecraft: Java Edition sahipleri için.</p>
+                      </div>
+                    </div>
+                    <p class="hint" data-i18n="Cihaz kodu ile giriş yapılır. Ayarlar bölümündeki Microsoft uygulama kimliği alanının dolu olması gerekir.">
+                      Cihaz kodu ile giriş yapılır. Ayarlar bölümündeki
+                      <strong>Microsoft uygulama kimliği</strong> alanının dolu olması gerekir.
+                    </p>
+                    <button class="btn primary mt-12" id="msLoginBtn">
+                      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" /></svg>
+                      <span data-i18n="Microsoft ile giriş yap">Microsoft ile giriş yap</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="card pad note-card">
+                  <div class="card-title">
+                    <span class="icon-badge amber">
+                      <svg viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4Z" /><path d="M12 10v4M12 17h.01" /></svg>
+                    </span>
+                    <div>
+                      <h3 data-i18n="Güvenlik notu">Güvenlik notu</h3>
+                      <p class="sub" data-i18n="Jetonlar işletim sistemi kasasında şifreli saklanır (safeStorage).">Jetonlar işletim sistemi kasasında şifreli saklanır (safeStorage).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================= AYARLAR ================= -->
+            <section class="view" id="view-settings">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Ayarlar">Ayarlar</h2>
+                    <p class="sub" data-i18n="Bellek, Java ve indirme davranışını özelleştir.">Bellek, Java ve indirme davranışını özelleştir.</p>
+                  </div>
+                  <span class="save-state" id="saveState"></span>
+                </div>
+
+                <div class="settings-grid">
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge">
+                        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6" /></svg>
+                      </span>
+                      <div><h3 data-i18n="Performans">Performans</h3><p class="sub" data-i18n="Oyun belleği ve indirme hızı.">Oyun belleği ve indirme hızı.</p></div>
+                    </div>
+
+                    <div class="field">
+                      <span class="range-label"><span data-i18n="Bellek:">Bellek:</span> <b id="memoryValue">4096 MB</b></span>
+                      <input id="memoryRange" type="range" min="1024" max="32768" step="512" />
+                      <div class="range-scale"><span>1 GB</span><span>16 GB</span><span>32 GB</span></div>
+                    </div>
+
+                    <div class="field">
+                      <span class="range-label"><span data-i18n="Eşzamanlı indirme:">Eşzamanlı indirme:</span> <b id="concurrencyValue">8</b></span>
+                      <input id="concurrencyRange" type="range" min="1" max="24" step="1" />
+                      <p class="hint" data-i18n="Yavaş bağlantıda düşürün, hızlı bağlantıda artırın.">Yavaş bağlantıda düşürün, hızlı bağlantıda artırın.</p>
+                    </div>
+
+                    <label class="toggle">
+                      <span><strong data-i18n="Oyun açılınca küçült">Oyun açılınca küçült</strong><small data-i18n="Launcher arka plana geçsin.">Launcher arka plana geçsin.</small></span>
+                      <input id="closeOnLaunch" type="checkbox" /><i></i>
+                    </label>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 3v18M3 12h18" /></svg>
+                      </span>
+                      <div><h3 data-i18n="Dil">Dil</h3><p class="sub" data-i18n="Arayüz dili.">Arayüz dili.</p></div>
+                    </div>
+                    <label class="field">
+                      <span data-i18n="Dil">Dil</span>
+                      <select id="languageSelect"></select>
+                    </label>
+                    <p class="hint" data-i18n="Değişiklik hemen uygulanır.">Değişiklik hemen uygulanır.</p>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge green">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+                      </span>
+                      <div><h3 data-i18n="Ekran kartı">Ekran kartı</h3><p class="sub" data-i18n="Oyunun hangi GPU ile başlayacağını seçin.">Oyunun hangi GPU ile başlayacağını seçin.</p></div>
+                    </div>
+                    <label class="toggle">
+                      <span><strong data-i18n="Harici ekran kartı ile başlat">Harici ekran kartı ile başlat</strong><small data-i18n="Linux PRIME/NVIDIA (DRI_PRIME=1).">Linux PRIME/NVIDIA (DRI_PRIME=1).</small></span>
+                      <input id="dedicatedGpu" type="checkbox" /><i></i>
+                    </label>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge blue">
+                        <svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM15 4v4h4" /><path d="M8 13h8M8 16h5" /></svg>
+                      </span>
+                      <div><h3>Java</h3><p class="sub" data-i18n="Boş bırakılırsa otomatik bulunur / indirilir.">Boş bırakılırsa otomatik bulunur / indirilir.</p></div>
+                    </div>
+                    <label class="field">
+                      <span data-i18n="Java yolu">Java yolu</span>
+                      <div class="input-row">
+                        <input id="javaPath" type="text" data-i18n-placeholder="Otomatik (önerilen)" placeholder="Otomatik (önerilen)" spellcheck="false" />
+                        <button class="btn ghost small" id="javaBrowse" data-i18n="Gözat">Gözat</button>
+                      </div>
+                    </label>
+                    <p class="hint" id="javaHint" data-i18n="Sistemdeki Java sürümleri listeleniyor…">Sistemdeki Java sürümleri listeleniyor…</p>
+
+                    <label class="field mt-16">
+                      <span data-i18n="Ek JVM argümanları">Ek JVM argümanları</span>
+                      <input id="jvmArgs" type="text" placeholder="-XX:+UseG1GC" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span data-i18n="Ek oyun argümanları">Ek oyun argümanları</span>
+                      <input id="extraArgs" type="text" placeholder="--demo" spellcheck="false" />
+                    </label>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge green">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16" /><circle cx="8" cy="7" r=".8" /></svg>
+                      </span>
+                      <div><h3 data-i18n="Oyun">Oyun</h3><p class="sub" data-i18n="Pencere ve oyun dizini.">Pencere ve oyun dizini.</p></div>
+                    </div>
+                    <label class="field">
+                      <span data-i18n="Oyun klasörü">Oyun klasörü</span>
+                      <div class="input-row">
+                        <input id="gameDir" type="text" spellcheck="false" />
+                        <button class="btn ghost small" id="gameDirBrowse" data-i18n="Gözat">Gözat</button>
+                      </div>
+                    </label>
+                    <div class="field-row">
+                      <label class="field">
+                        <span data-i18n="Genişlik">Genişlik</span>
+                        <input id="resWidth" type="number" min="0" max="7680" />
+                      </label>
+                      <label class="field">
+                        <span data-i18n="Yükseklik">Yükseklik</span>
+                        <input id="resHeight" type="number" min="0" max="4320" />
+                      </label>
+                    </div>
+                    <label class="toggle">
+                      <span><strong data-i18n="Tam ekran">Tam ekran</strong><small data-i18n="Oyun tam ekran başlasın.">Oyun tam ekran başlasın.</small></span>
+                      <input id="fullscreen" type="checkbox" /><i></i>
+                    </label>
+                  </div>
+
+                  <div class="card pad">
+                    <div class="card-title">
+                      <span class="icon-badge amber">
+                        <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>
+                      </span>
+                      <div><h3 data-i18n="İndirme ve hesap">İndirme ve hesap</h3><p class="sub" data-i18n="Ayna ve Microsoft uygulama kimliği.">Ayna ve Microsoft uygulama kimliği.</p></div>
+                    </div>
+                    <label class="field">
+                      <span data-i18n="İndirme kaynağı">İndirme kaynağı</span>
+                      <select id="mirror">
+                        <option value="official" data-i18n="Resmî (Mojang)">Resmî (Mojang)</option>
+                        <option value="bmclapi" data-i18n="BMCLAPI (ayna)">BMCLAPI (ayna)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span data-i18n="Microsoft uygulama kimliği (client ID)">Microsoft uygulama kimliği (client ID)</span>
+                      <input id="msClientId" type="text" placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false" />
+                    </label>
+                    <p class="hint" data-i18n="Azure Portal'da “Mobil ve masaüstü uygulamaları” türünde bir uygulama oluşturup genel istemci akışlarını açın. Uygulama kimliğini buraya yapıştırın.">
+                      Azure Portal'da “Mobil ve masaüstü uygulamaları” türünde bir uygulama oluşturup
+                      genel istemci akışlarını açın. Uygulama kimliğini buraya yapıştırın.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="settings-actions">
+                  <button class="btn primary" id="saveSettingsBtn" data-i18n="Ayarları kaydet">Ayarları kaydet</button>
+                  <button class="btn ghost" id="openLogsBtn" data-i18n="Günlükleri aç">Günlükleri aç</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================= HAKKINDA ================= -->
+            <section class="view" id="view-about">
+              <div class="view-scroll">
+                <div class="page-head">
+                  <div>
+                    <h2 data-i18n="Cametist">Cametist</h2>
+                    <p class="sub" data-i18n="Minecraft: Java Edition için açık kaynak launcher.">Minecraft: Java Edition için açık kaynak launcher.</p>
+                  </div>
+                </div>
+
+                <div class="about-hero card">
+                  <svg class="about-block" viewBox="0 0 200 200" aria-hidden="true" >
+                    <path d="M24 58 100 96 100 174 24 136Z" fill="#6b4a32" />
+                    <path d="M176 58 100 96 100 174 176 136Z" fill="#553a28" />
+                    <path d="M24 58 100 96 100 108 24 70Z" fill="#6f9a49" />
+                    <path d="M176 58 100 96 100 108 176 70Z" fill="#5f8540" />
+                    <path d="M100 20 176 58 100 96 24 58Z" fill="#7fa653" />
+                    <path d="M76 44 96 54 76 64 56 54Z" fill="#8db45e" />
+                    <path d="M116 62 136 72 116 82 96 72Z" fill="#749c4c" />
+                    <path d="M128 42 142 49 128 56 114 49Z" fill="#87ae58" />
+                    <path d="M48 92 62 99 62 109 48 102Z" fill="#7a563b" />
+                    <path d="M72 122 86 129 86 139 72 132Z" fill="#5f412b" />
+                    <path d="M42 124 54 130 54 140 42 134Z" fill="#7a563b" />
+                    <path d="M132 106 146 113 146 123 132 116Z" fill="#63432e" />
+                    <path d="M112 136 126 143 126 153 112 146Z" fill="#4a3222" />
+                    <path d="M148 128 160 134 160 144 148 138Z" fill="#63432e" />
+                    <path d="M40 70 48 74 48 82 40 78Z" fill="#6f9a49" />
+                    <path d="M64 82 72 86 72 94 64 90Z" fill="#6f9a49" />
+                    <path d="M88 94 96 98 96 106 88 102Z" fill="#6f9a49" />
+                    <path d="M136 78 144 82 144 90 136 86Z" fill="#5f8540" />
+                    <path d="M112 90 120 94 120 102 112 98Z" fill="#5f8540" />
+                  </svg>
+                  <div>
+                    <h3>Cametist <span class="pill" id="aboutVersion">v1.0.0</span></h3>
+                    <p class="sub" data-i18n="Açık kaynak Minecraft launcher. Sürüm indirme, varlık doğrulama, Java yönetimi ve Microsoft girişi içerir.">
+                      Açık kaynak Minecraft launcher. Sürüm indirme, varlık doğrulama, Java yönetimi ve
+                      Microsoft girişi içerir.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="info-grid">
+                  <div class="card pad">
+                    <h3 data-i18n="C çekirdeği">C çekirdeği</h3>
+                    <dl class="kv">
+                      <dt data-i18n="Durum">Durum</dt><dd id="aboutNative">—</dd>
+                      <dt data-i18n="Sürüm">Sürüm</dt><dd id="aboutNativeVersion">—</dd>
+                      <dt data-i18n="İşlemci">İşlemci</dt><dd id="aboutCpu">—</dd>
+                      <dt data-i18n="Çekirdek">Çekirdek</dt><dd id="aboutCores">—</dd>
+                    </dl>
+                  </div>
+                  <div class="card pad">
+                    <h3 data-i18n="Çalışma ortamı">Çalışma ortamı</h3>
+                    <dl class="kv">
+                      <dt>Electron</dt><dd id="aboutElectron">—</dd>
+                      <dt>Node</dt><dd id="aboutNode">—</dd>
+                      <dt data-i18n="Platform">Platform</dt><dd id="aboutPlatform">—</dd>
+                      <dt data-i18n="Veri dizini">Veri dizini</dt><dd class="truncate" id="aboutData">—</dd>
+                    </dl>
+                  </div>
+                  <div class="card pad">
+                    <h3 data-i18n="Teşekkürler">Teşekkürler</h3>
+                    <p class="hint" data-i18n="Mojang sürüm meta verileri ve varlık sunucuları, Eclipse Adoptium (Temurin) Java dağıtımları ve LWJGL. Cametist hiçbir Mojang/Microsoft dosyasını yeniden dağıtmaz; tüm içerik resmî kaynaklardan indirilir.">
+                      Mojang sürüm meta verileri ve varlık sunucuları, Eclipse Adoptium (Temurin) Java
+                      dağıtımları ve LWJGL. Cametist hiçbir Mojang/Microsoft dosyasını yeniden dağıtmaz;
+                      tüm içerik resmî kaynaklardan indirilir.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ================= KONSOL ================= -->
+          <section class="console hidden" id="console">
+            <div class="console-head">
+              <div class="console-title">
+                <span class="dot" id="consoleDot"></span>
+                <strong data-i18n="Konsol">Konsol</strong>
+                <span class="muted" id="consoleStatus" data-i18n="Hazır">Hazır</span>
+              </div>
+              <div class="console-actions">
+                <label class="mini-check"><input type="checkbox" id="autoScroll" checked /> <span data-i18n="otomatik kaydır">otomatik kaydır</span></label>
+                <button class="ghost-btn" id="clearConsole" data-i18n="Temizle">Temizle</button>
+                <button class="ghost-btn" id="closeConsole" data-i18n="Gizle">Gizle</button>
+              </div>
+            </div>
+            <div class="console-body" id="consoleBody"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="onboarding" id="onboarding" hidden>
+      <div class="onboarding-card">
+        <div class="onboarding-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true" >
+            <path d="M12 2 22 7 12 12 2 7Z" fill="currentColor" />
+            <path d="M2 7 12 12 12 22 2 17Z" fill="currentColor" opacity=".55" />
+            <path d="M22 7 12 12 12 22 22 17Z" fill="currentColor" opacity=".35" />
+          </svg>
+          <strong>Cametist</strong>
+        </div>
+
+        <div class="onboarding-step" id="onboardingLanguage">
+          <h2 data-i18n="Dil seçin">Dil seçin</h2>
+          <p class="sub" data-i18n="Cametist’i nasıl kullanmak istediğinizi seçin. Bu ayarı daha sonra değiştirebilirsiniz.">Cametist’i nasıl kullanmak istediğinizi seçin. Bu ayarı daha sonra değiştirebilirsiniz.</p>
+          <div class="lang-grid" id="langGrid"></div>
+        </div>
+
+        <div class="onboarding-step" id="onboardingAccount" hidden>
+          <h2 data-i18n="Profil oluştur">Profil oluştur</h2>
+          <p class="sub" data-i18n="Oynamak için bir hesap gerekli. Hızlıca çevrimdışı profil oluşturun veya Microsoft hesabınızı bağlayın.">Oynamak için bir hesap gerekli. Hızlıca çevrimdışı profil oluşturun veya Microsoft hesabınızı bağlayın.</p>
+          <label class="field">
+            <span data-i18n="Çevrimdışı profil adı">Çevrimdışı profil adı</span>
+            <input id="onboardName" type="text" maxlength="16" placeholder="Steve" autocomplete="off" />
+          </label>
+          <button class="btn primary wide" id="onboardCreate">
+            <span data-i18n="Başla">Başla</span>
+          </button>
+          <button class="btn ghost wide mt-8" id="onboardMs">
+            <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" /></svg>
+            <span data-i18n="Microsoft ile giriş yap">Microsoft ile giriş yap</span>
+          </button>
+          <p class="hint center" id="onboardMsHint" data-i18n="Microsoft girişi için Ayarlar’da uygulama kimliği gerekir.">Microsoft girişi için Ayarlar’da uygulama kimliği gerekir.</p>
+          <p class="hint center" data-i18n="Daha sonra Ayarlar’dan değiştirebilirsiniz.">Daha sonra Ayarlar’dan değiştirebilirsiniz.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <div class="toasts" id="toasts"></div>
+
+    <script src="i18n.js"></script>
+    <script src="mock.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/versions.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/mods.js"></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/console.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/bindings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

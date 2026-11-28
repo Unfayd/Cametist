@@ -1,0 +1,97 @@
+{
+  "name": "cametist",
+  "productName": "Cametist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cametist — Electron ve C ile geliştirilmiş Minecraft launcher",
+  "homepage": "https://github.com/thepan/Cametist",
+  "author": {
+    "name": "Cametist",
+    "email": "dev@cametist.local"
+  },
+  "license": "MIT",
+  "desktopName": "cametist.desktop",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "preview": "node scripts/preview.js",
+    "build:native": "node scripts/build-native.js",
+    "postinstall": "node scripts/build-native.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:mac:arm64": "electron-builder --mac dmg --arm64",
+    "dist:mac:x64": "electron-builder --mac dmg --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.cametist.launcher",
+    "productName": "Cametist",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin",
+        "to": "native",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "maintainer": "Cametist <dev@cametist.local>",
+      "synopsis": "Minecraft: Java Edition başlatıcısı",
+      "description": "Cametist, Electron arayüzlü ve C çekirdekli bir Minecraft: Java Edition başlatıcısıdır. Sürüm indirme, dosya doğrulama, Java yönetimi ve hesap yönetimi sunar.",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.games",
+      "darkModeSupport": true,
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Cametist ${version}",
+      "icon": "build/icon.icns",
+      "contents": [
+        {
+          "x": 140,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

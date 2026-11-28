@@ -1,0 +1,22 @@
+node_modules/
+dist/
+release/
+native/bin/
+backup-*/
+*.log
+.DS_Store
+Thumbs.db
+.env
+
+# Launcher'ın çalışma zamanında indirdiği oyun verileri
+/assets/
+/downloads/
+/instances/
+/libraries/
+/resources/
+/runtime/
+/versions/
+/resourcepacks/
+/saves/
+/crash-reports/
+/options.txt

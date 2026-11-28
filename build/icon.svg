@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#191816"/>
+  <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#2a2824" stroke-width="2"/>
+  <g transform="translate(256 256) scale(2.6) translate(-100 -97)">
+    <path d="M24 58 100 96 100 174 24 136Z" fill="#6b4a32"/>
+    <path d="M176 58 100 96 100 174 176 136Z" fill="#553a28"/>
+    <path d="M24 58 100 96 100 108 24 70Z" fill="#6f9a49"/>
+    <path d="M176 58 100 96 100 108 176 70Z" fill="#5f8540"/>
+    <path d="M100 20 176 58 100 96 24 58Z" fill="#7fa653"/>
+    <path d="M76 44 96 54 76 64 56 54Z" fill="#8db45e"/>
+    <path d="M116 62 136 72 116 82 96 72Z" fill="#749c4c"/>
+    <path d="M128 42 142 49 128 56 114 49Z" fill="#87ae58"/>
+    <path d="M48 92 62 99 62 109 48 102Z" fill="#7a563b"/>
+    <path d="M72 122 86 129 86 139 72 132Z" fill="#5f412b"/>
+    <path d="M42 124 54 130 54 140 42 134Z" fill="#7a563b"/>
+    <path d="M132 106 146 113 146 123 132 116Z" fill="#63432e"/>
+    <path d="M112 136 126 143 126 153 112 146Z" fill="#4a3222"/>
+    <path d="M148 128 160 134 160 144 148 138Z" fill="#63432e"/>
+    <path d="M40 70 48 74 48 82 40 78Z" fill="#6f9a49"/>
+    <path d="M64 82 72 86 72 94 64 90Z" fill="#6f9a49"/>
+    <path d="M88 94 96 98 96 106 88 102Z" fill="#6f9a49"/>
+    <path d="M136 78 144 82 144 90 136 86Z" fill="#5f8540"/>
+    <path d="M112 90 120 94 120 102 112 98Z" fill="#5f8540"/>
+  </g>
+</svg>
