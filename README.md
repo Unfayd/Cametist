@@ -75,7 +75,7 @@ npm start -- --ozone-platform=wayland   # on Wayland sessions
 To try the UI in a browser without Electron:
 
 ```bash
-npm run preview   # http://127.0.0.1:8123
+npm run preview   # http://YOURIP
 ```
 
 `mock.js` provides a fake API; nothing is actually downloaded. Opening the UI directly with `file://`
